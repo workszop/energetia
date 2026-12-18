@@ -86,6 +86,7 @@ button svg{flex-shrink:0}
 #top .acts{margin:0;gap:8px;flex-wrap:nowrap}
 .mark{font-family:inherit;font-weight:800;font-size:1.5rem;line-height:1;letter-spacing:-.03em;background:var(--navy);border-radius:5px;color:var(--snow);min-height:44px;padding:8px 16px 10px;white-space:nowrap;gap:.25em}
 .mark:hover{background:#21415f}
+a.mark{display:inline-flex;align-items:center;text-decoration:none}
 .mark span{color:var(--amber)}
 #top .btn{min-height:44px;height:44px;width:auto;margin:0;padding:9px 16px;font-size:.98rem;gap:8px;border-radius:5px;border:2px solid var(--navy);background:var(--navy);color:var(--snow);box-shadow:none;white-space:nowrap}
 #top .btn:hover{background:#21415f;border-color:#21415f}
@@ -422,7 +423,7 @@ a.chat:hover{color:#10233a}
 #vBody article p{margin:0 0 .75em;white-space:pre-wrap}
 #vBody article blockquote{margin:8px 0;padding:4px 14px;border-left:4px solid #8fa3b8;background:#eaeef2}
 #vBody pre{white-space:pre;tab-size:3;width:max-content;min-width:100%;margin:0;padding:22px;background:white;font-size:14px;line-height:1.55}
-#vBody table{border-spacing:0;border-collapse:separate;width:max-content;min-width:100%;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;background:white;text-align:left}
+#vBody table{border-spacing:0;border-collapse:separate;width:max-content;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;background:white;text-align:left}
 #vBody article table{width:100%;min-width:0}
 #vBody td,#vBody th{padding:9px 12px;border-right:1px solid #dce3ed;border-bottom:1px solid #dce3ed;max-width:310px;overflow-wrap:anywhere}
 #vBody thead th{background:#d5dfea;position:sticky;top:0;z-index:2;max-width:220px;vertical-align:bottom}
@@ -564,7 +565,7 @@ a.chat:hover{color:#fff;background:#2b6351}
 </section>
 </main>
 <div id="top" role="banner">
-<button class="mark" id="home" aria-label="Energetia AI, wróć na początek">Energetia <span>AI</span></button>
+<a class="mark" id="home" href="./" aria-label="Energetia AI, strona główna">Energetia <span>AI</span></a>
 <div class="acts">
 <button class="btn" id="mats" title="Materiały do ćwiczeń" aria-label="Materiały do ćwiczeń"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Materiały</span></button>
 <button class="btn main" id="progress" title="Lista misji" aria-label="Lista misji"></button>
@@ -715,7 +716,6 @@ addEventListener('keydown',e=>{
  if(k==='Home'||k==='End'){e.preventDefault();travel(k==='Home'?0:stops.length-1)}
  else if(dir){e.preventDefault();if(!glide)step(dir)}
 });
-$('#home').onclick=()=>travel(0);
 size();goal=p=q.has('p')?cl(+q.get('p')):read();
 if(q.has('p')&&!shot)scrollTo(0,p*max());
 render();
