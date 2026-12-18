@@ -854,10 +854,10 @@ function assignment(i){
  return [
  {
  time:25,title:'Co trzeba usunąć z arkusza i z e-maila?',
- goal:'Zanim dane trafią do AI, sprawdź dwa materiały. W wykazie PPE poszukaj tego, czego nie widać od razu. W e-mailu inspektor opisał cztery sprawy: przygotuj tabelę zadań i szkic odpowiedzi, zachowując tylko dane potrzebne do wyjaśnienia opłat.',
+ goal:'Zanim dane trafią do AI, sprawdź dwa materiały. W wykazie PPE poszukaj tego, czego nie widać od razu. W e-mailu inspektor opisał cztery sprawy. Przygotuj tabelę zadań i szkic odpowiedzi, a z danych zostaw tylko te, które są potrzebne do wyjaśnienia opłat.',
  files:[['mask','Wykaz PPE · XLSX'],['email','E-mail z gminy · TXT']],
  warning:'Pracuj na fikcyjnych przykładach. Wykaz PPE wgrywasz do czatu w całości tylko dlatego, że jest fikcyjny. E-mail wklej do czatu dopiero po anonimizacji.',
- steps:['Otwórz wykaz PPE i przez 2 minuty szukaj danych, które nie powinny wyjść z firmy. Zapisz, ile miejsc masz. Potem wgraj plik do ChatGPT w osobnej rozmowie i poproś o listę ukrytych arkuszy, wierszy, kolumn, komentarzy, stopek i właściwości pliku. Porównaj obie listy: czego nie udało się znaleźć ręcznie?','Wklej fikcyjny e-mail do filtra. Sprawdź każdy numer PPE, nazwy miejscowości i dane kontaktowe. Ręcznie usuń pominięte dane, informacje o zdrowiu i poufną cenę.','Zachowaj moce i opłaty potrzebne do analizy. Poproś czat o tabelę czterech spraw, pytania do gminy i odpowiedź bez obietnic.','Sprawdź odpowiedź w filtrze i porównaj ją z oryginałem lokalnie.'],
+ steps:['Otwórz wykaz PPE i przez 2 minuty szukaj danych, które nie powinny wyjść z firmy. Zapisz liczbę znalezionych miejsc. Potem wgraj plik do ChatGPT w osobnej rozmowie i poproś o listę ukrytych arkuszy, wierszy, kolumn, komentarzy, stopek i właściwości pliku. Porównaj obie listy: czego nie udało się znaleźć ręcznie?','Wklej fikcyjny e-mail do filtra. Sprawdź każdy numer PPE, nazwy miejscowości i dane kontaktowe. Ręcznie usuń pominięte dane, informacje o zdrowiu i poufną cenę.','Zachowaj moce i opłaty potrzebne do analizy. Poproś czat o tabelę czterech spraw, pytania do gminy i odpowiedź bez obietnic.','Sprawdź odpowiedź w filtrze i porównaj ją z oryginałem lokalnie.'],
  change:`Odpowiedź ma trafić do ${['wójta','skarbnika','inspektora'][v]}. Poproś o wersję do ${[80,100,120][v]} słów, bez danych identyfikujących. Zachowaj cztery sprawy i sprawdź wynik ponownie w filtrze.`,
  checks:[['Liczba punktów poboru opisanych w e-mailu','Policz sprawy dotyczące konkretnych obiektów.'],['Opłata za energię bierną netto · zł','Sprawdź pierwszy punkt e-maila.'],['Przekroczenie mocy w stacji uzdatniania wody · kW','Od najwyższego poboru odejmij moc umowną z punktu 2.'],['Ukryte arkusze w wykazie PPE','Policz także arkusz, którego Excel nie pokazuje w menu Odkryj.'],['Numer ukrytego wiersza w arkuszu z wykazem','Sprawdź, którego numeru brakuje w numeracji wierszy.']],
  source:'Wskaż numery punktów wiadomości i sposób kontroli kwoty oraz przekroczenia mocy.',
@@ -877,7 +877,7 @@ function assignment(i){
  time:25,title:'Czy możemy podpisać wersję gminy?',
  goal:'22 stycznia gmina odsyła zmieniony projekt umowy bez śledzenia zmian. Zarząd oczekuje rekomendacji i oceny skutków finansowych.',
  files:[['v1','Projekt Energetii · PDF'],['v2','Poprawki gminy · PDF']],
- steps:['Porównaj oba PDF w ChatGPT według treści, uwzględniając przesunięcia numeracji. Zażądaj tabeli „było / jest / skutek / kto decyduje” z cytatami.','Znajdź co najmniej osiem zmian, w tym dwie kosmetyczne. Sprawdź w oryginałach trzy istotne różnice i jeden niezmieniony ustęp.','Oddziel decyzje handlowe od spraw dla radcy i zespołu zamówień.'],
+ steps:['Porównaj oba pliki PDF w ChatGPT według treści i uwzględnij przesunięcia numeracji. Zażądaj tabeli „było / jest / skutek / kto decyduje” z cytatami.','Znajdź co najmniej osiem zmian, w tym dwie kosmetyczne. Sprawdź w oryginałach trzy istotne różnice i jeden niezmieniony ustęp.','Oddziel decyzje handlowe od spraw dla radcy i zespołu zamówień.'],
  change:`Gmina podpisuje projekt 26 lutego. Przyjmij 6 700 MWh, VAT 23% i ${delay} dni zwłoki objętej karą w v2. Porównaj wynagrodzenia po rabatach. Zleć niezależny przegląd sprzecznych zapisów o cenach. Karę zaokrąglij raz, dopiero po zsumowaniu dni.`,
  checks:[['Ubytek wynagrodzenia netto z v1 do v2 · zł','Porównaj oba rabaty przy tym samym wolumenie.'],['Łączna kara według v2 · zł','Sprawdź podstawę kary w § 6 v2 oraz wynagrodzenie po rabacie.']],
  result:'Przedstaw decyzję dla zarządu, trzy czerwone flagi z numerami paragrafów i dwa warunki dalszych negocjacji. Wyjaśnij konflikt między gwarancją ceny a odpowiedzialnością.',
@@ -1112,11 +1112,11 @@ function list(){
 }
 $('list').onclick=list;
 $('help').onclick=()=>{
- tone();show('Jak pracować?','Energetia AI · Warsztat','bot',
- `<div class="paper"><b>1. Wybierz miejsce i pobierz materiały</b>Przyda się komputer, arkusz kalkulacyjny oraz dostęp do ChatGPT z obsługą plików i analizą danych. Korzystaj wyłącznie z fikcyjnych materiałów. W misji „Ochrona danych” usuń z wiadomości dane identyfikujące i poufne informacje przed użyciem czatu.</div>
+ tone();show('Jak pracować?','Energetia AI · Warsztaty','bot',
+ `<div class="paper"><b>1. Wybierz misję i pobierz materiały</b>Przyda się komputer, arkusz kalkulacyjny oraz dostęp do ChatGPT z obsługą plików i analizą danych. Korzystaj wyłącznie z fikcyjnych materiałów. W misji „Ochrona danych” usuń z wiadomości dane identyfikujące i poufne informacje przed użyciem czatu.</div>
  <div class="paper"><b>2. Pracuj w osobnej karcie ChatGPT</b>Napisz własne polecenie i dołącz pliki samodzielnie. Po zmianie warunków wróć do tej samej rozmowy. Nie udostępniaj linku do czatu.</div>
  <div class="paper"><b>3. Sprawdź wynik</b>Porównaj odpowiedź z danymi w oryginale. Wynik przygotuj w swoich narzędziach i omów z prowadzącym.</div>
- <p class="light">Na tej stronie niczego nie wpisujesz i nic nie jest zapisywane. ChatGPT wymaga internetu. Aplikacja nie łączy się z kontem i nie przekazuje plików.</p>
+ <p class="light">Niczego tu nie wpisujesz, a strona niczego nie zapisuje, nie łączy się z żadnym kontem i nie wysyła plików. ChatGPT wymaga internetu.</p>
  <div class="actions">${action('Wybierz misję','list()')}${action('Sprawa Borówiec · 50 min','briefing()','link')}</div>`);
 };
 // A mission is a task card: the situation, the files, the tools and four parts of work.
@@ -1138,7 +1138,7 @@ function start(i){
  <h3>2 · Zmiana warunków</h3>
  <div class="info twist">${l.change}<p class="light">Wróć do tej samej rozmowy w ChatGPT.</p></div>
  <h3>3 · Weryfikacja</h3>
- <p class="light">Sprawdź wynik niezależnie w pliku źródłowym.</p>
+ <p class="light">Sprawdź to samodzielnie w plikach źródłowych, niezależnie od odpowiedzi ChatGPT.</p>
  <ul class="asks">${l.checks.map(([q,tip])=>ask([q,null,tip])).join('')}</ul>
  <h3>4 · Wynik</h3>
  <div class="paper">${l.result}<p class="light">${l.source}</p></div>
@@ -1188,7 +1188,7 @@ function materials(){
  ${ms.map(i=>action(missions[i][0],`start(${i})`,'tab')).join('')}
  ${cs.map(i=>action('Sprawa · '+chapters[i].name,`goCase(${i})`,'tab active')).join('')}</div></section>`).join('');
  show('Materiały do ćwiczeń','Gmina Borówiec · 38 plików','doc',`<div class="tabs materials">${action('Pobierz energetia.zip ↓','downloadWorkshop()')}${action('Spis plików',"previewFile('intro')",'tab')}${action('Opis sprawy','briefing()','link')}</div>
- <p class="light">W pakiecie znajdziesz 38 plików do ćwiczeń. Poniżej są ułożone według tematów.</p><div>${units}</div>`);
+ <p class="light">Pliki z pakietu są ułożone według tematów.</p><div>${units}</div>`);
 }
 $('mats').onclick=()=>materials();
 $('caseStart').innerHTML=pixel('doc')+'<span class="long">Sprawa Borówiec</span><span class="short">Sprawa</span>';
@@ -1254,7 +1254,7 @@ const asks=[
  [
  ['Zaprojektuj agenta w jednym zdaniu.',null,'Co go uruchamia, skąd bierze dane, co robi, kiedy czeka na człowieka i jak często działa?'],
  ['Która pomyłka AI byłaby najbardziej kosztowna i dlaczego?',null,'Uzasadnij wybór dowodem ze źródła. Wskaż jedno działanie zapobiegawcze.'],
- ['Sprawdzono terminy, obie faktury, zakres obietnic i źródła. Wiem, co przekazać człowiekowi do decyzji.',null,'']
+ ['Na koniec sprawdź terminy, obie faktury, zakres obietnic i źródła.',null,'Ustal, co przekażesz człowiekowi do decyzji.']
  ]
 ];
 const ask=([q,options,tip])=>`<li><b>${q}</b>${options?`<span>${options.map(esc).join(' · ')}</span>`:''}${tip?`<span class="light">${tip}</span>`:''}</li>`;
@@ -1311,7 +1311,7 @@ function goCase(i){
  <h3>Do ustalenia</h3>
  <ul class="asks">${asks[i].map(ask).join('')}</ul>
  ${i===4?`<details class="paper" open><summary>Kryteria oceny · 10 pkt</summary>${rubric}</details>`:''}
- <div>${i<4?action('Dalej · '+chapters[i+1].name,`goCase(${i+1})`):action('Opis sprawy','briefing()')}</div></section>
+ ${i<4?`<div>${action('Dalej · '+chapters[i+1].name,`goCase(${i+1})`)}</div>`:''}</section>
  <footer>${action('Opis sprawy','briefing()','link')}${action('Materiały','materials()','link')}</footer></div>`);
  openDoc(c.sources[0]);
 }
